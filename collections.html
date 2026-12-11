@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rings Collection - TATHYAA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .collection-header { padding: 4rem 0 2rem; text-align: center; }
+    .collection-header h1 { font-size: 3.2rem; font-weight: 600; color: var(--color-primary); margin-bottom: 0.8rem; }
+    .collection-header p { font-size: 1.4rem; color: var(--color-text-muted); font-family: var(--font-secondary); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 1.6rem 0; border-bottom: 1px solid var(--color-border); margin-bottom: 3rem; }
+    .toolbar-left { font-size: 1.3rem; color: var(--color-text-muted); }
+    .toolbar-right { display: flex; gap: 1.2rem; align-items: center; }
+    .sort-select { padding: 0.8rem 1.2rem; border: 1px solid var(--color-border); border-radius: 8px; font-size: 1.2rem; font-family: var(--font-secondary); background: white; cursor: pointer; }
+    .view-toggle { display: flex; gap: 0.4rem; }
+    .view-btn { width: 3.6rem; height: 3.6rem; border: 1px solid var(--color-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .view-btn.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+    .pagination { display: flex; justify-content: center; gap: 0.8rem; margin-top: 4rem; }
+    .page-btn { width: 4rem; height: 4rem; border: 1px solid var(--color-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; transition: var(--transition); }
+    .page-btn:hover, .page-btn.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+  </style>
+</head>
+<body>
+  <!-- Reuse Header from index.html (Copy the utility-bar, header, and header-nav blocks here) -->
+  <header class="header">
+    <div class="header-main">
+      <div class="header-left">
+        <button class="mobile-menu-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <a href="index.html" class="logo"><span class="logo-text">TATHYAA</span></a>
+        <div class="header-search"><input type="text" placeholder="Search..."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+      </div>
+      <div class="header-right">
+        <a href="#" class="header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+        <a href="#" class="header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a href="#" class="header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge">0</span></a>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="active"><a href="collections.html">Rings</a></li>
+        <li><a href="collections.html">Earrings</a></li>
+        <li><a href="collections.html">Necklaces</a></li>
+        <li><a href="custom-design.html">Custom Design</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-width">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="collections.html">Jewelry</a> / Rings</div>
+    <div class="collection-header fade-in">
+      <h1>Rings Collection</h1>
+      <p>Discover our exquisite range of handcrafted rings</p>
+    </div>
+
+    <div class="collections-layout">
+      <aside class="filter-sidebar fade-in">
+        <h3>Filters</h3>
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <label><input type="checkbox"> Under ₹10,000</label>
+          <label><input type="checkbox"> ₹10,000 - ₹25,000</label>
+          <label><input type="checkbox"> ₹25,000 - ₹50,000</label>
+          <label><input type="checkbox"> ₹50,000 - ₹1,00,000</label>
+          <label><input type="checkbox"> Above ₹1,00,000</label>
+        </div>
+        <div class="filter-group">
+          <h4>Metal</h4>
+          <label><input type="checkbox"> 14K Yellow Gold</label>
+          <label><input type="checkbox"> 14K Rose Gold</label>
+          <label><input type="checkbox"> 14K White Gold</label>
+          <label><input type="checkbox"> 18K Gold</label>
+          <label><input type="checkbox"> Platinum</label>
+        </div>
+        <div class="filter-group">
+          <h4>Occasion</h4>
+          <label><input type="checkbox"> Engagement</label>
+          <label><input type="checkbox"> Wedding</label>
+          <label><input type="checkbox"> Daily Wear</label>
+          <label><input type="checkbox"> Anniversary</label>
+        </div>
+        <div class="filter-group">
+          <h4>Stone Type</h4>
+          <label><input type="checkbox"> Diamond</label>
+          <label><input type="checkbox"> Ruby</label>
+          <label><input type="checkbox"> Emerald</label>
+          <label><input type="checkbox"> Sapphire</label>
+        </div>
+      </aside>
+
+      <div class="collection-main">
+        <div class="toolbar">
+          <div class="toolbar-left">Showing 1-12 of 248 designs</div>
+          <div class="toolbar-right">
+            <select class="sort-select"><option>Sort by: Recommended</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Newest First</option><option>Bestsellers</option></select>
+            <div class="view-toggle">
+              <button class="view-btn active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></button>
+              <button class="view-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <!-- Repeat product cards here. Using 8 for demo -->
+          <div class="product-card fade-in">
+            <div class="product-image"><img src="//www.tathyaa.com/cdn/shop/files/1_3518d417-f511-4a5f-9164-c810fb99fe71.png?v=1779958095&width=533" alt="Product"><span class="product-badge">Sale</span><button class="product-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+            <div class="product-info"><h3 class="product-title">Luxury Bridal Statement Gold Ruby & Diamond Necklace</h3><div class="product-price"><span class="price-current">₹2,22,331</span><span class="price-compare">₹2,41,705</span></div><span class="product-offer">8% Off</span></div>
+            <a href="product.html" class="product-cta">Shop Now</a>
+          </div>
+          <div class="product-card fade-in">
+            <div class="product-image"><img src="//www.tathyaa.com/cdn/shop/files/ChatGPT_Image_Jun_11_2026_02_31_31_PM.png?v=1782562196&width=533" alt="Product"><button class="product-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+            <div class="product-info"><h3 class="product-title">Golden Waves Diamond Drop Jhumka Earrings</h3><div class="product-price"><span class="price-current">₹29,165</span><span class="price-compare">₹30,631</span></div><span class="product-offer">5% Off</span></div>
+            <a href="product.html" class="product-cta">Shop Now</a>
+          </div>
+          <div class="product-card fade-in">
+            <div class="product-image"><img src="//www.tathyaa.com/cdn/shop/files/ChatGPT_Image_Jun_27_2026_05_29_01_PM.png?v=1782561600&width=533" alt="Product"><button class="product-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+            <div class="product-info"><h3 class="product-title">Infinity Diamond Crossover Ring</h3><div class="product-price"><span class="price-current">₹14,169</span></div><span class="product-offer">Free Delivery</span></div>
+            <a href="product.html" class="product-cta">Shop Now</a>
+          </div>
+          <div class="product-card fade-in">
+            <div class="product-image"><img src="//www.tathyaa.com/cdn/shop/files/ChatGPT_Image_Jun_20_2026_05_05_37_PM.png?v=1781955367&width=533" alt="Product"><span class="product-badge">New</span><button class="product-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+            <div class="product-info"><h3 class="product-title">Floral Radiance Diamond Bangle</h3><div class="product-price"><span class="price-current">₹1,73,333</span></div><span class="product-offer">Hallmarked</span></div>
+            <a href="product.html" class="product-cta">Shop Now</a>
+          </div>
+          <!-- Add 4 more cards for a full grid -->
+        </div>
+
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">...</button>
+          <button class="page-btn">10</button>
+          <button class="page-btn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reuse Footer from index.html -->
+  <footer class="footer">
+    <div class="page-width">
+      <div class="footer-bottom"><p>© 2026 TATHYAA. All rights reserved.</p></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
